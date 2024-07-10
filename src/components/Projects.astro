@@ -1,0 +1,46 @@
+---
+import dotenv from 'dotenv';
+dotenv.config();
+import { Octokit } from "octokit";
+const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+
+const reposToOmit = ['eLicenses', 'sLib', 'IG-FOLLOWER', 'TobiDev1'];
+
+async function fetchRepos() {
+    try {
+        const response = await octokit.request('GET /users/{username}/repos', {
+            username: 'TobiDev1',
+            sort: 'created',
+            direction: 'desc'
+        });
+
+        if (response.status !== 200) {
+            throw new Error(`Error fetching repositories. Status: ${response.status}`);
+        }
+
+        return response.data.filter(repo => !repo.fork && !reposToOmit.includes(repo.name));
+    } catch (error) {
+        throw new Error(`Failed to fetch repositories: ${error.message}`);
+    }
+}
+
+const filteredRepos = await fetchRepos();
+---
+
+
+<section id="projects" class="w-full py-12 md:py-24 lg:py-32">
+    <div class="container px-4 md:px-6">
+        <h2 class="text-3xl font-bold text-primary mb-8">Proyectos Recientes</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredRepos.length > 0 ? filteredRepos.map(repo => (
+                    <div key={repo.id} class="bg-card p-4 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-primary">{repo.name}</h3>
+                        <p class="text-muted-foreground">{repo.description}</p>
+                        <a href={repo.html_url} class="block text-center text-accent bg-emerald-600 p-2 w-40 mt-1 rounded-lg" target="_blank">Ver en GitHub</a>
+                    </div>
+            )) : (
+                    <p class="text-muted-foreground">No se encontraron proyectos recientes que no sean forks.</p>
+            )}
+        </div>
+    </div>
+</section>
