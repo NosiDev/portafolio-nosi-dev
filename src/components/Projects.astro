@@ -36,7 +36,7 @@ const filteredRepos = await fetchRepos();
                     <div key={repo.id} class="bg-card p-4 rounded-lg shadow-md">
                         <h3 class="text-xl font-semibold text-primary">{repo.name}</h3>
                         <p class="text-muted-foreground">{repo.description}</p>
-                        <a href={repo.html_url} class="block text-center text-accent bg-emerald-600 p-2 w-40 mt-1 rounded-lg" target="_blank">Ver en GitHub</a>
+                        <a href={repo.html_url} class="block text-center text-accent bg-amber-600 text-white-600 p-2 w-40 mt-1 rounded-lg" target="_blank">Ver en GitHub</a>
                     </div>
             )) : (
                     <p class="text-muted-foreground">No se encontraron proyectos recientes que no sean forks.</p>
