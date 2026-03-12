@@ -1,75 +1,34 @@
 ---
-<script type="module">
-// GitHub
-import { Octokit } from "octokit";
-import dotenv from "dotenv";
-dotenv.config();
-
-const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+const GITLAB_USERNAME = "NosiDev";
+const gitlabUrl = `https://gitlab.com/api/v4/users/${GITLAB_USERNAME}/projects?order_by=updated&sort=desc`;
+const GITHUB_USER = "NosiDev";
 const githubReposToOmit = ['eLicenses', 'sLib', 'IG-FOLLOWER', 'TobiDev1'];
 
-// GitLab
-const GITLAB_USERNAME = "NosiDev"; 
-const gitlabUrl = `https://gitlab.com/api/v4/users/${GITLAB_USERNAME}/projects?order_by=updated&sort=desc`;
-
-let platform = "github"; // "github" o "gitlab"
-let filteredRepos = [];
+async function fetchGitLabRepos() {
+  const res = await fetch(gitlabUrl);
+  if (!res.ok) return [];
+  const data = await res.json();
+  return data.map(r => ({
+    name: r.name,
+    description: r.description,
+    url: r.web_url
+  }));
+}
 
 async function fetchGitHubRepos() {
-  const response = await octokit.request('GET /users/{username}/repos', {
-    username: 'NosiDev',
-    sort: 'created',
-    direction: 'desc'
-  });
-  return response.data
-    .filter(repo => !repo.fork && !githubReposToOmit.includes(repo.name))
-    .map(repo => ({
-      name: repo.name,
-      description: repo.description,
-      url: repo.html_url
+  const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos`);
+  const data = await res.json();
+  return data
+    .filter(r => !r.fork && !githubReposToOmit.includes(r.name))
+    .map(r => ({
+      name: r.name,
+      description: r.description,
+      url: r.html_url
     }));
 }
 
-async function fetchGitLabRepos() {
-  try {
-    const res = await fetch(gitlabUrl);
-    if (!res.ok) throw new Error("Error al obtener repos GitLab");
-    const data = await res.json();
-    return data.map(repo => ({
-      name: repo.name,
-      description: repo.description,
-      url: repo.web_url
-    }));
-  } catch (err) {
-    console.error(err);
-    return [];
-  }
-}
-
-async function loadRepos() {
-  if (platform === "github") {
-    filteredRepos = await fetchGitHubRepos();
-  } else {
-    filteredRepos = await fetchGitLabRepos();
-  }
-  renderRepos();
-}
-
-function renderRepos() {
-  const container = document.getElementById('repos-container');
-  container.innerHTML = filteredRepos.map(repo => `
-    <div class="bg-gray-900/70 p-6 rounded-xl shadow-xl border-l-4 border-emerald-400 hover:scale-105 transition transform fade-on-scroll">
-      <h3 class="text-xl font-bold text-emerald-300 mb-2">${repo.name}</h3>
-      <p class="text-gray-300 mb-4">${repo.description || 'Sin descripción'}</p>
-      <a href="${repo.url}" target="_blank" class="inline-block px-4 py-2 bg-emerald-400 text-gray-900 font-bold rounded hover:bg-emerald-500 transition">
-        Ver Proyecto
-      </a>
-    </div>
-  `).join('');
-}
-
-await loadRepos();
-</script>
+const gitlabRepos = await fetchGitLabRepos();
+const githubRepos = await fetchGitHubRepos();
 ---
 <section id="projects" class="py-32 bg-gray-800/30">
   <div class="max-w-6xl mx-auto px-6">
@@ -79,8 +38,8 @@ await loadRepos();
 
     <div class="flex justify-center gap-4 mb-12 fade-on-scroll">
       <button
-        class="flex items-center gap-2 px-4 py-2 font-bold rounded bg-gray-900/70 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900 transition"
-        onclick="platform='github'; loadRepos();"
+        class="btn-platform flex items-center gap-2 px-4 py-2 font-bold rounded bg-gray-900/70 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900 transition"
+        data-platform="github"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.725-4.033-1.416-4.033-1.416-.546-1.385-1.333-1.754-1.333-1.754-1.09-.745.082-.729.082-.729 1.205.085 1.84 1.238 1.84 1.238 1.07 1.835 2.807 1.305 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.467-1.335-5.467-5.933 0-1.31.467-2.382 1.235-3.222-.123-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23a11.49 11.49 0 013.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.552 3.296-1.23 3.296-1.23.654 1.653.242 2.873.12 3.176.77.84 1.233 1.912 1.233 3.222 0 4.61-2.807 5.625-5.48 5.922.43.37.814 1.096.814 2.21v3.285c0 .32.216.694.825.576C20.565 21.796 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
@@ -89,8 +48,8 @@ await loadRepos();
       </button>
 
       <button
-        class="flex items-center gap-2 px-4 py-2 font-bold rounded bg-gray-900/70 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900 transition"
-        onclick="platform='gitlab'; loadRepos();"
+        class="btn-platform flex items-center gap-2 px-4 py-2 font-bold rounded bg-gray-900/70 text-emerald-400 hover:bg-emerald-400 hover:text-gray-900 transition"
+        data-platform="gitlab"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M22.545 13.825l-2.543-7.824c-.17-.523-.648-.88-1.195-.88-.526 0-1 .344-1.175.848l-2.79 7.592H22.545zm-5.06 0l-1.125-3.44-1.123 3.44h2.248zM12 0L7.04 13.825h9.92L12 0zm-4.09 13.825l-2.79-7.592C4.034 5.244 3.558 4.9 3.032 4.9c-.547 0-1.026.357-1.195.88L-.505 13.825h7.415zm-.877 2.558l.91-2.772h-4.98l.91 2.772h3.16zm10.107 0l.91-2.772h-4.98l.91 2.772h3.16zM12 24l4.96-10.175H7.04L12 24z"/>
@@ -100,6 +59,38 @@ await loadRepos();
     </div>
 
     <div id="repos-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {githubRepos.map(repo => (
+        <div class="bg-gray-900/70 p-6 rounded-xl shadow-xl border-l-4 border-emerald-400 hover:scale-105 transition transform fade-on-scroll">
+          <h3 class="text-xl font-bold text-emerald-300 mb-2">{repo.name}</h3>
+          <p class="text-gray-300 mb-4">{repo.description || 'Sin descripción'}</p>
+          <a href={repo.url} target="_blank" class="inline-block px-4 py-2 bg-emerald-400 text-gray-900 font-bold rounded hover:bg-emerald-500 transition">
+            Ver Proyecto
+          </a>
+        </div>
+      ))}
     </div>
   </div>
 </section>
+
+<script type="module" client:load>
+const gitHubRepos = JSON.parse(`{{ JSON.stringify(githubRepos) }}`);
+const gitLabRepos = JSON.parse(`{{ JSON.stringify(gitlabRepos) }}`);
+
+const container = document.getElementById('repos-container');
+document.querySelectorAll('.btn-platform').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const platform = btn.dataset.platform;
+    const repos = platform === 'github' ? gitHubRepos : gitLabRepos;
+
+    container.innerHTML = repos.map(repo => `
+      <div class="bg-gray-900/70 p-6 rounded-xl shadow-xl border-l-4 border-emerald-400 hover:scale-105 transition transform fade-on-scroll">
+        <h3 class="text-xl font-bold text-emerald-300 mb-2">${repo.name}</h3>
+        <p class="text-gray-300 mb-4">${repo.description || 'Sin descripción'}</p>
+        <a href="${repo.url}" target="_blank" class="inline-block px-4 py-2 bg-emerald-400 text-gray-900 font-bold rounded hover:bg-emerald-500 transition">
+          Ver Proyecto
+        </a>
+      </div>
+    `).join('');
+  });
+});
+</script>
