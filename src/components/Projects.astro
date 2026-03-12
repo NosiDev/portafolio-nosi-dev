@@ -17,12 +17,16 @@ async function fetchRepos() {
 
 const filteredRepos = await fetchRepos();
 ---
+
 <section id="projects" class="py-32 bg-gray-800/30">
   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-3xl font-bold text-emerald-400 mb-12 text-center animate-fade-in">Proyectos Recientes</h2>
+    <h2 class="text-3xl font-bold text-emerald-400 mb-12 text-center fade-on-scroll">
+      Proyectos Recientes
+    </h2>
+
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {filteredRepos.map(repo => (
-        <div class="bg-gray-900/70 p-6 rounded-xl shadow-xl border-l-4 border-emerald-400 hover:scale-105 transition transform animate-fade-in delay-200">
+        <div class="bg-gray-900/70 p-6 rounded-xl shadow-xl border-l-4 border-emerald-400 hover:scale-105 transition transform fade-on-scroll">
           <h3 class="text-xl font-bold text-emerald-300 mb-2">{repo.name}</h3>
           <p class="text-gray-300 mb-4">{repo.description || 'Sin descripción'}</p>
           <a href={repo.html_url} target="_blank" class="inline-block px-4 py-2 bg-emerald-400 text-gray-900 font-bold rounded hover:bg-emerald-500 transition">
