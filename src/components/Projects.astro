@@ -5,15 +5,26 @@ const githubReposToOmit = ['eLicenses', 'sLib', 'IG-FOLLOWER', 'TobiDev1'];
 
 async function fetchGitLabRepos() {
   try {
-    const res = await fetch(`https://gitlab.com/api/v4/users/${GITLAB_USERNAME}/projects?order_by=updated&sort=desc`);
-    if (!res.ok) return [];
-    const data = await res.json();
+    const userRes = await fetch(`https://gitlab.com/api/v4/users?username=${GITLAB_USERNAME}`);
+    if (!userRes.ok) return [];
+    const users = await userRes.json();
+    if (!users.length) return [];
+
+    const userId = users[0].id;
+
+    const reposRes = await fetch(
+      `https://gitlab.com/api/v4/users/${userId}/projects?order_by=updated_at&sort=desc&per_page=20`
+    );
+    if (!reposRes.ok) return [];
+    const data = await reposRes.json();
+
     return data.map(r => ({
       name: r.name,
       description: r.description || null,
       url: r.web_url
     }));
-  } catch {
+  } catch (e) {
+    console.error('GitLab fetch error:', e);
     return [];
   }
 }
