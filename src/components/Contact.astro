@@ -1,63 +1,14 @@
-<section id="contact" class="w-full py-12 md:py-24 lg:py-32 bg-muted">
-    <div class="container px-4 md:px-6 grid md:grid-cols-2 gap-8">
-        <div class="space-y-4">
-            <h2 class="text-3xl font-bold tracking-tighter md:text-4xl/tight">Contáctame</h2>
-            <p class="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Si tienes alguna pregunta o quieres trabajar juntos, no dudes en enviarme un mensaje.
-            </p>
-        </div>
-        <div class="bg-background rounded-lg p-6 shadow-lg">
-            <form class="grid gap-4">
-                <div class="grid gap-2">
-                    <label
-                            class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            for="name"
-                    >
-                        Nombre
-                    </label>
-                    <input
-                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            id="name"
-                            placeholder="Ingresa tu nombre"
-                            required=""
-                    />
-                </div>
-                <div class="grid gap-2">
-                    <label
-                            class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            for="email"
-                    >
-                        Correo electrónico
-                    </label>
-                    <input
-                            class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            id="email"
-                            placeholder="Ingresa tu correo"
-                            required=""
-                            type="email"
-                    />
-                </div>
-                <div class="grid gap-2">
-                    <label
-                            class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            for="message"
-                    >
-                        Mensaje
-                    </label>
-                    <textarea
-                            class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            id="message"
-                            placeholder="Escribe tu mensaje"
-                            required=""
-                    ></textarea>
-                </div>
-                <button
-                        class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full"
-                        type="submit"
-                >
-                    Enviar
-                </button>
-            </form>
-        </div>
+<section id="contact" class="py-32 bg-gray-900/50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 animate-fade-in">
+    <div class="space-y-6">
+      <h2 class="text-3xl font-bold text-emerald-400">Contáctame</h2>
+      <p class="text-gray-300">Si tienes alguna pregunta o quieres trabajar juntos, envíame un mensaje.</p>
     </div>
+    <form class="space-y-4 bg-gray-800/70 p-6 rounded-xl shadow-xl">
+      <input type="text" placeholder="Nombre" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"/>
+      <input type="email" placeholder="Correo" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"/>
+      <textarea placeholder="Mensaje" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 min-h-[100px]"></textarea>
+      <button type="submit" class="w-full bg-emerald-400 hover:bg-emerald-500 text-gray-900 font-bold py-3 rounded transition">Enviar</button>
+    </form>
+  </div>
 </section>

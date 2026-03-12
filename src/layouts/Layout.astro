@@ -2,36 +2,55 @@
 import NavBar from "../components/NavBar.astro";
 import Presentation from "../components/Presentation.astro";
 import Projects from "../components/Projects.astro";
-import Contact from "../components/Contact.astro";
 import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
 
 interface Props {
-	title: string;
+  title: string;
 }
-
 const { title } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8" />
-	<meta name="description" content="Astro description" />
-	<meta name="viewport" content="width=device-width" />
-	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<meta name="generator" content={Astro.generator} />
-	<title>{title}</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
-<body class="bg-gradient-to-r from-emerald-500 to-transparent text-foreground">
-<div class="flex flex-col min-h-screen">
-	<main class="flex-1">
-		<NavBar />
-		<Presentation />
-		<Projects />
-		<Skills />
-		<Contact />
-	</main>
-</div>
-</body>
+<body class="bg-gradient-to-r from-gray-900 via-emerald-900 to-gray-800 text-white font-sans">
+  <div class="flex flex-col min-h-screen">
+    <NavBar />
 
+    <main class="flex-1 space-y-24">
+      <div class="animate-fade-in">
+        <Presentation />
+      </div>
+
+      <div class="animate-fade-in delay-200">
+        <Projects />
+      </div>
+
+      <div class="animate-fade-in delay-400">
+        <Skills />
+      </div>
+
+      <div class="animate-fade-in delay-600">
+        <Contact />
+      </div>
+    </main>
+  </div>
+
+  <style>
+    @keyframes fade-in {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fade-in 0.8s ease-in-out forwards; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-600 { animation-delay: 0.6s; }
+  </style>
+</body>
 </html>

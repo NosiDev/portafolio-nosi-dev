@@ -1,68 +1,38 @@
-<section id="about" class="w-full py-12 md:py-24 lg:py-32">
-    <div class="container px-4 md:px-6 grid md:grid-cols-2 gap-8 items-center">
-        <div class="flex items-start gap-4">
-            <img
-                    src="/perfil.jpeg"
-                    width="100"
-                    height="100"
-                    alt="Profile"
-                    class="rounded-full mt-[-5px] ml-4"
-                    style="aspect-ratio: 100 / 100; object-fit: cover;"
-            />
-            <div>
-                <h1 class="text-3xl font-bold text-primary mt-2">TobiDev</h1>
-                <p class="text-muted-foreground">
-                    Hola, me llamo Tobias 👋.
-                    Desarrollador FullStack.
-                </p>
-                <p class="text-muted-foreground">
-                    Soy de Argentina y tengo 17 años.
-                    Actualmente estoy en la escuela secundaria técnica, especializándome en programación.
-                </p>
-                <p class="text-muted-foreground">
-                    Me apasiona el desarrollo web y de aplicaciones, así como el desarrollo de videojuegos.
-                    En mi día a día, utilizo varios lenguajes, como Java, JavaScript, C# y C++.
-                    En el ámbito del desarrollo web, utilizo frameworks como Astro, Tailwind y React.
-                </p>
-                <p class="text-muted-foreground">
-                    Durante un buen tiempo, me dediqué al desarrollo de plugins para servidores de Minecraft, y ahora lo hago como hobby.
-                    No me considero un experto, pero siempre estoy tratando de aprender y mejorar mis habilidades.
-                </p>
-                <br>
-                <div class="flex gap-4 items-center">
-                    <a href="https://github.com/TobiDev1" target="_blank" class="hover:bg-sky-700 rounded-full overflow-hidden bg-red-600 p-1 backdrop-filter backdrop-blur-lg drop-shadow-xl">
-                        <img src="/github.png" width="40" alt="icon github">
-                    </a>
-                    <a href="https://instagram.com/campo_tobias" target="_blank" class="hover:bg-sky-700 rounded-full overflow-hidden bg-violet-700 p-1 backdrop-filter backdrop-blur-lg drop-shadow-xl">
-                        <img src="/instagram.png" width="40" alt="icon instagram">
-                    </a>
-                    <a href="https://www.linkedin.com/in/tobias-campomenosi-460b52268/" target="_blank" class="hover:bg-sky-700 rounded-full overflow-hidden bg-blue-700 p-1 backdrop-filter backdrop-blur-lg drop-shadow-xl">
-                        <img src="/linkedin.png" width="40" alt="icon linkedin">
-                    </a>
-                    <a href="https://twitter.com/DevTobiC" target="_blank" class="hover:bg-sky-700 rounded-full overflow-hidden bg-blue-500 p-1 backdrop-filter backdrop-blur-lg drop-shadow-xl">
-                        <img src="/twitter.png" width="40" alt="icon twitter">
-                    </a>
-                    <a href="https://discord.com/users/lil_tobi_" target="_blank" class="hover:bg-sky-700 rounded-full overflow-hidden bg-blue-900 p-1 backdrop-filter backdrop-blur-lg drop-shadow-xl">
-                        <img src="/discord.png" width="40" alt="icon discord">
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="flex justify-center flex-col items-center gap-8">
-            <img
-                    width="65%"
-                    height="195px"
-                    src="https://github-readme-stats.vercel.app/api?username=tobidev1&show_icons=true&count_private=true&hide_border=true&title_color=2446F7FF&icon_color=00bfbf&text_color=2446F7FF&bg_color=ffffff00"
-                    alt="GitHub Stats"
-                    class="bg-transparent"
-            />
-            <img
-                    width="65%"
-                    height="195px"
-                    src="https://github-readme-stats.vercel.app/api/top-langs/?username=tobidev1&layout=compact&hide_border=true&title_color=2446F7FF&text_color=2446F7FF&bg_color=ffffff00"
-                    alt="Top Languages"
-                    class="bg-transparent"
-            />
-        </div>
+<section id="about" class="min-h-screen flex items-center justify-center px-6 py-32">
+  <div class="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
+    <div class="space-y-6">
+      <img src="/perfil.jpeg" class="rounded-full w-40 h-40 mx-auto md:mx-0 shadow-xl border-4 border-emerald-400" alt="TobiDev"/>
+      <h1 class="text-4xl font-extrabold text-emerald-400">Hola, soy Tobias 👋</h1>
+      <p class="text-gray-300 leading-relaxed">
+        Desarrollador FullStack de Argentina y tengo 18 años.
+        Apasionado por la web, apps y videojuegos. 
+        Uso Java, JavaScript, C# y frameworks como Astro, React y Tailwind.
+      </p>
+      <div class="flex gap-4 mt-4">
+        <a href="https://github.com/NosiDev" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-emerald-500 transition transform hover:scale-110">
+          <img src="/github.png" width="32" alt="GitHub"/>
+        </a>
+        <a href="https://linkedin.com/in/tobias-campomenosi-460b52268/" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-600 transition transform hover:scale-110">
+          <img src="/linkedin.png" width="32" alt="LinkedIn"/>
+        </a>
+        <a href="https://twitter.com/DevTobiC" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-400 transition transform hover:scale-110">
+          <img src="/twitter.png" width="32" alt="Twitter"/>
+        </a>
+      </div>
     </div>
+
+    <div class="space-y-6 animate-slide-right">
+      <img src="https://github-readme-stats.vercel.app/api?username=NosiDev&show_icons=true&count_private=true&hide_border=true&title_color=4CAF50&icon_color=00bfbf&text_color=4CAF50&bg_color=1F2937"
+           class="rounded-lg shadow-xl w-full" alt="GitHub Stats"/>
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=NosiDev&layout=compact&hide_border=true&title_color=4CAF50&text_color=4CAF50&bg_color=1F2937"
+           class="rounded-lg shadow-xl w-full" alt="Top Languages"/>
+    </div>
+  </div>
+
+  <style>
+    .animate-fade-in { animation: fade-in 1s ease-out forwards; }
+    .animate-slide-right { animation: slide-right 1s ease-out forwards; }
+    @keyframes fade-in { 0% { opacity:0; transform:translateY(20px);} 100%{opacity:1;transform:translateY(0);} }
+    @keyframes slide-right { 0% { opacity:0; transform:translateX(-40px);} 100%{opacity:1; transform:translateX(0);} }
+  </style>
 </section>
