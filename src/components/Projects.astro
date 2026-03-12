@@ -1,32 +1,22 @@
 ---
-import dotenv from 'dotenv';
-dotenv.config();
 import { Octokit } from "octokit";
-const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+import dotenv from "dotenv";
+dotenv.config();
 
+const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
 const reposToOmit = ['eLicenses', 'sLib', 'IG-FOLLOWER', 'TobiDev1'];
 
 async function fetchRepos() {
-    try {
-        const response = await octokit.request('GET /users/{username}/repos', {
-            username: 'NosiDev',
-            sort: 'created',
-            direction: 'desc'
-        });
-
-        if (response.status !== 200) {
-            throw new Error(`Error fetching repositories. Status: ${response.status}`);
-        }
-
-        return response.data.filter(repo => !repo.fork && !reposToOmit.includes(repo.name));
-    } catch (error) {
-        throw new Error(`Failed to fetch repositories: ${error.message}`);
-    }
+  const response = await octokit.request('GET /users/{username}/repos', {
+    username: 'NosiDev',
+    sort: 'created',
+    direction: 'desc'
+  });
+  return response.data.filter(repo => !repo.fork && !reposToOmit.includes(repo.name));
 }
 
 const filteredRepos = await fetchRepos();
 ---
-
 <section id="projects" class="py-32 bg-gray-800/30">
   <div class="max-w-6xl mx-auto px-6">
     <h2 class="text-3xl font-bold text-emerald-400 mb-12 text-center animate-fade-in">Proyectos Recientes</h2>
