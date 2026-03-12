@@ -9,7 +9,7 @@ const reposToOmit = ['eLicenses', 'sLib', 'IG-FOLLOWER', 'TobiDev1'];
 async function fetchRepos() {
     try {
         const response = await octokit.request('GET /users/{username}/repos', {
-            username: 'TobiDev1',
+            username: 'NosiDev',
             sort: 'created',
             direction: 'desc'
         });
