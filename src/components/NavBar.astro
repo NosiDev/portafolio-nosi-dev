@@ -1,11 +1,16 @@
-<header class="fixed top-0 left-0 w-full z-50 bg-gray-900/80 backdrop-blur-md shadow-lg">
-  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center h-16">
-    <a href="#" class="text-xl font-bold text-emerald-400 hover:text-emerald-500 transition-all">NosiDev</a>
-    <nav class="flex gap-6 text-white font-medium">
-      <a href="#about" class="hover:text-emerald-400 transition">Sobre mí</a>
-      <a href="#projects" class="hover:text-emerald-400 transition">Proyectos</a>
-      <a href="#skills" class="hover:text-emerald-400 transition">Habilidades</a>
-      <a href="#contact" class="hover:text-emerald-400 transition">Contacto</a>
-    </nav>
-  </div>
-</header>
+---
+const dots = ["#ff5f56", "#ffbd2e", "#27c93f"];
+---
+
+<div class="top">
+  {dots.map((color) => <span class="dot" aria-hidden="true" style={`background:${color}`}></span>)}
+  <span class="title">nosidev@web: ~</span>
+  <button
+    type="button"
+    data-lang-toggle
+    aria-label="Switch to English"
+    title="English"
+  >
+    EN
+  </button>
+</div>

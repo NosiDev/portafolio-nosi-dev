@@ -1,83 +1,75 @@
 ---
+import "../styles/global.css";
+import { T } from "../data/content";
 import NavBar from "../components/NavBar.astro";
-import Presentation from "../components/Presentation.astro";
-import Projects from "../components/Projects.astro";
-import Skills from "../components/Skills.astro";
-import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
   title: string;
+  description?: string;
 }
-const { title } = Astro.props;
+
+const {
+  title,
+  description = "Backend Developer · Infrastructure · Networks. Argentina.",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-</head>
-<body class="bg-gradient-to-r from-gray-900 via-emerald-900 to-gray-800 text-white font-sans">
-  <div class="flex flex-col min-h-screen">
-    <NavBar />
-
-    <main class="flex-1 space-y-24">
-      <div class="animate-fade-in">
-        <Presentation />
-      </div>
-
-      <div class="fade-on-scroll">
-        <Projects />
-      </div>
-
-      <div class="fade-on-scroll">
-        <Skills />
-      </div>
-
-      <div class="fade-on-scroll">
-        <Contact />
-      </div>
-      <div class="fade-on-scroll">
-        <Footer />
-      </div>
-    </main>
-  </div>
-
-  <style>
-    @keyframes fade-in {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in { animation: fade-in 0.8s ease-in-out forwards; }
-    .delay-200 { animation-delay: 0.2s; }
-    .delay-400 { animation-delay: 0.4s; }
-    .delay-600 { animation-delay: 0.6s; }
-	.fade-on-scroll {
-	  opacity: 0;
-	  transform: translateY(20px);
-	  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-	}
-
-	.fade-on-scroll.visible {
-	  opacity: 1;
-	  transform: translateY(0);
-	}
-  </style>
-  <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target); // Para que no vuelva a animarse
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Tobias Campomenosi" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/perfil.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem("nosidev:lang");
+        } catch {
+          /* localStorage can be unavailable */
         }
-      });
-    }, { threshold: 0.1 }); 
-    document.querySelectorAll(".fade-on-scroll").forEach(el => observer.observe(el));
-  });
-</script>
-</body>
+
+        const lang =
+          saved === "es" || saved === "en"
+            ? saved
+            : (navigator.language || "es").toLowerCase().startsWith("es")
+              ? "es"
+              : "en";
+
+        document.documentElement.lang = lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">{T.es["a11y.skip"]}</a>
+    <div class="win">
+      <NavBar />
+      <main id="main">
+        <slot />
+        <Footer />
+      </main>
+    </div>
+
+    <script>
+      import { initI18n } from "../scripts/i18n";
+
+      initI18n();
+    </script>
+  </body>
 </html>

@@ -1,49 +1,32 @@
-<section id="about" class="min-h-screen flex items-center justify-center px-6 py-32">
-  <div class="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
+---
+import { T } from "../data/content";
+---
 
-    <div class="space-y-6">
-      <img src="/perfil.jpeg" class="rounded-full w-40 h-40 mx-auto md:mx-0 shadow-xl border-4 border-emerald-400" alt="TobiDev"/>
-
-      <h1 class="text-4xl font-extrabold text-emerald-400">Hola, soy Tobias 👋</h1>
-
-      <div class="space-y-4 text-gray-300 leading-relaxed">
-        <p>
-          Soy de Argentina y tengo 18 años. Actualmente estoy cursando el último año en la escuela secundaria técnica, especializándome en programación.
-        </p>
-        <p>
-          Me apasiona el desarrollo web y de aplicaciones, así como el desarrollo de videojuegos. En mi día a día, utilizo varios lenguajes, como Java, JavaScript, C# y GDScript. En el ámbito del desarrollo web, utilizo frameworks como Astro, Tailwind y React.
-        </p>
-        <p>
-          Durante un buen tiempo, me dediqué al desarrollo de plugins para servidores de Minecraft, y ahora lo hago como hobby. No me considero un experto, pero siempre estoy tratando de aprender y mejorar mis habilidades.
-        </p>
-      </div>
-
-      <div class="flex gap-4 mt-4">
-        <a href="https://github.com/NosiDev" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-emerald-500 transition transform hover:scale-110">
-          <img src="/github.png" width="32" alt="GitHub"/>
-        </a>
-        <a href="https://linkedin.com/in/tobias-campomenosi-460b52268/" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-600 transition transform hover:scale-110">
-          <img src="/linkedin.png" width="32" alt="LinkedIn"/>
-        </a>
-        <a href="https://twitter.com/DevTobiC" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-400 transition transform hover:scale-110">
-          <img src="/twitter.png" width="32" alt="Twitter"/>
-        </a>
-      </div>
-    </div>
-
-    <div class="space-y-6 animate-slide-right">
-      <img src="https://github-readme-stats.vercel.app/api?username=NosiDev&show_icons=true&count_private=true&hide_border=true&title_color=4CAF50&icon_color=00bfbf&text_color=4CAF50&bg_color=1F2937"
-           class="rounded-lg shadow-xl w-full" alt="GitHub Stats"/>
-      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=NosiDev&layout=compact&hide_border=true&title_color=4CAF50&text_color=4CAF50&bg_color=1F2937"
-           class="rounded-lg shadow-xl w-full" alt="Top Languages"/>
-    </div>
-
+<section id="inicio">
+  <div class="pr">
+    NosiDev<i>@</i>web<span class="dim">:~$ </span><b>whoami</b>
   </div>
-
-  <style>
-    .animate-fade-in { animation: fade-in 1s ease-out forwards; }
-    .animate-slide-right { animation: slide-right 1s ease-out forwards; }
-    @keyframes fade-in { 0% { opacity:0; transform:translateY(20px);} 100%{opacity:1;transform:translateY(0);} }
-    @keyframes slide-right { 0% { opacity:0; transform:translateX(-40px);} 100%{opacity:1; transform:translateX(0);} }
-  </style>
+  <h1>
+    <span class="sr-only">Tobias Campomenosi</span>
+    <span data-typed aria-hidden="true">Tobias Campomenosi</span><span class="cur" aria-hidden="true"></span>
+  </h1>
+  <div class="role"><span data-i18n="role">{T.es.role}</span> · Argentina</div>
 </section>
+
+<script>
+  const typed = document.querySelector<HTMLElement>("[data-typed]");
+
+  if (typed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const text = typed.textContent ?? "";
+    let index = 0;
+
+    typed.textContent = "";
+
+    const timer = window.setInterval(() => {
+      index += 1;
+      typed.textContent = text.slice(0, index);
+
+      if (index >= text.length) window.clearInterval(timer);
+    }, 45);
+  }
+</script>

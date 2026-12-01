@@ -1,28 +1,7 @@
-<footer class="bg-gray-900/80 text-gray-300 py-12 fade-on-scroll">
-  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+---
+import { T } from "../data/content";
+---
 
-    <div class="space-y-4">
-      <h3 class="text-xl font-bold text-emerald-400">NosiDev</h3>
-      <p class="text-sm">
-        Apasionado por el desarrollo web, apps y videojuegos.
-      </p>
-    </div>
-
-    <div class="flex justify-start md:justify-end gap-4">
-      <a href="https://github.com/NosiDev" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-emerald-500 transition transform hover:scale-110">
-        <img src="/github.png" width="28" alt="GitHub"/>
-      </a>
-      <a href="https://linkedin.com/in/tobias-campomenosi-460b52268/" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-600 transition transform hover:scale-110">
-        <img src="/linkedin.png" width="28" alt="LinkedIn"/>
-      </a>
-      <a href="https://twitter.com/DevTobiC" target="_blank" class="p-2 bg-gray-800/60 rounded-full hover:bg-blue-400 transition transform hover:scale-110">
-        <img src="/twitter.png" width="28" alt="Twitter"/>
-      </a>
-    </div>
-
-  </div>
-
-  <div class="mt-8 text-center text-sm text-gray-500">
-    &copy; {new Date().getFullYear()} Tobias Campomenosi ❤️
-  </div>
+<footer class="win-footer">
+  "<span data-i18n="motto">{T.es.motto}</span>"
 </footer>

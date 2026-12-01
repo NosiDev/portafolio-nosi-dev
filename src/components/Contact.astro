@@ -1,15 +1,14 @@
-<section id="contact" class="py-32 bg-gray-900/50">
-  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
-    <div class="space-y-6 fade-on-scroll">
-      <h2 class="text-3xl font-bold text-emerald-400">Contáctame</h2>
-      <p class="text-gray-300">Si tienes alguna pregunta o quieres trabajar juntos, envíame un mensaje.</p>
-    </div>
+---
+import Section from "./Section.astro";
+---
 
-    <form class="space-y-4 bg-gray-800/70 p-6 rounded-xl shadow-xl fade-on-scroll">
-      <input type="text" placeholder="Nombre" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"/>
-      <input type="email" placeholder="Correo" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"/>
-      <textarea placeholder="Mensaje" class="w-full p-3 rounded border border-gray-700 bg-gray-900/50 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 min-h-[100px]"></textarea>
-      <button type="submit" class="w-full bg-emerald-400 hover:bg-emerald-500 text-gray-900 font-bold py-3 rounded transition">Enviar</button>
-    </form>
-  </div>
-</section>
+<Section cmdKey="cmd.contact" id="contact">
+  <p>
+    <span style="color:var(--g)">[+]</span> GitHub
+    <a href="https://github.com/NosiDev" target="_blank" rel="noopener noreferrer">
+      github.com/NosiDev
+    </a><br />
+    <span style="color:var(--g)">[+]</span> Email
+    <a href="mailto:nosidev@proton.me">nosidev@proton.me</a>
+  </p>
+</Section>

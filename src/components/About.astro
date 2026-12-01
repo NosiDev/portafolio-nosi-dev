@@ -1,0 +1,13 @@
+---
+import { EXPERIENCE, T } from "../data/content";
+import Section from "./Section.astro";
+---
+
+<Section cmdKey="cmd.about" id="about">
+  <p data-i18n="about">{T.es.about}</p>
+  <ul class="ok">
+    {EXPERIENCE.es.map((item, index) => (
+      <li data-i18n={`exp.${index}`}>{item}</li>
+    ))}
+  </ul>
+</Section>

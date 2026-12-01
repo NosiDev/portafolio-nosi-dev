@@ -1,0 +1,328 @@
+---
+import { GH, T } from "../data/content";
+import Section from "./Section.astro";
+---
+
+<Section cmdKey="cmd.github" id="github">
+  <div
+    data-gh-root
+    data-user={GH.user}
+    data-auto={String(GH.auto)}
+    data-max={String(GH.max)}
+  >
+    <button type="button" class="btn" data-gh-load data-i18n="gh.load">
+      {T.es["gh.load"]}
+    </button>
+  </div>
+  <noscript>
+    <p class="dim gh-noscript">{T.es["gh.noscript"]}</p>
+  </noscript>
+</Section>
+
+<script>
+  import { GH, T, type Lang } from "../data/content";
+  import { getLang } from "../scripts/i18n";
+
+  type GitHubUser = { public_repos: number; followers: number };
+
+  type GitHubRepo = {
+    id: number;
+    name: string;
+    description: string | null;
+    html_url: string;
+    language: string | null;
+    stargazers_count: number;
+    pushed_at: string;
+    fork: boolean;
+  };
+
+  type GitHubEvent = {
+    id: string;
+    type: string;
+    repo: { name: string };
+    payload?: { commits?: Array<{ message?: string }> };
+  };
+
+  type State =
+    | { status: "idle" }
+    | { status: "loading" }
+    | { status: "error" }
+    | {
+        status: "ok";
+        user: GitHubUser;
+        repos: GitHubRepo[];
+        events: GitHubEvent[];
+      };
+
+  let state: State = { status: "idle" };
+  let root: HTMLElement | null = null;
+  let config: { user: string; auto: boolean; max: number } = {
+    user: GH.user,
+    auto: GH.auto,
+    max: GH.max,
+  };
+
+  const text = (key: string, lang: Lang = getLang()) =>
+    T[lang][key] ?? T.es[key] ?? key;
+
+  function element<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className = "",
+    content?: string,
+  ): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function daysAgo(date: string, lang: Lang): string {
+    if (!date) return "";
+
+    const days = Math.max(
+      0,
+      Math.floor((Date.now() - new Date(date).getTime()) / 86_400_000),
+    );
+
+    if (!Number.isFinite(days)) return "";
+    return days === 0
+      ? text("gh.today", lang)
+      : lang === "es"
+        ? `hace ${days}d`
+        : `${days}d ago`;
+  }
+
+  function stat(value: number, label: string): HTMLDivElement {
+    const wrapper = element("div");
+    wrapper.append(element("b", "", String(value)), document.createTextNode(label));
+    return wrapper;
+  }
+
+  function render() {
+    if (!root) return;
+
+    const lang = getLang();
+    root.replaceChildren();
+    root.removeAttribute("aria-busy");
+
+    if (state.status === "idle") {
+      const button = element("button", "btn", text("gh.load", lang));
+      button.type = "button";
+      button.dataset.ghLoad = "";
+      root.append(button);
+      return;
+    }
+
+    if (state.status === "loading") {
+      root.setAttribute("aria-busy", "true");
+      const status = element("span", "dim", text("gh.loading", lang));
+      status.setAttribute("role", "status");
+      root.append(status);
+      return;
+    }
+
+    if (state.status === "error") {
+      const status = element("p", "dim gh-status");
+      status.setAttribute("role", "status");
+      const retry = element("button", "btn", text("gh.retry", lang));
+      retry.type = "button";
+      retry.dataset.ghLoad = "";
+      status.append(`${text("gh.error", lang)} `, retry);
+      root.append(status);
+      return;
+    }
+
+    const { user, repos, events } = state;
+    const ownRepos = repos.filter((repo) => !repo.fork);
+    const stars = ownRepos.reduce(
+      (total, repo) => total + repo.stargazers_count,
+      0,
+    );
+
+    const stats = element("div", "stats");
+    stats.append(
+      stat(user.public_repos, text("gh.repos", lang)),
+      stat(stars, text("gh.stars", lang)),
+      stat(user.followers, text("gh.followers", lang)),
+    );
+    root.append(stats);
+
+    const languageCounts = new Map<string, number>();
+
+    ownRepos.forEach((repo) => {
+      if (!repo.language) return;
+      languageCounts.set(repo.language, (languageCounts.get(repo.language) ?? 0) + 1);
+    });
+
+    const languages = [...languageCounts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+    const languageTotal = languages.reduce((total, [, count]) => total + count, 0);
+
+    if (languages.length > 0) {
+      const languageGrid = element("div", "lg");
+
+      languages.forEach(([language, count]) => {
+        const percentage = Math.round((count / languageTotal) * 100);
+        const filled = Math.max(1, Math.round((count / languageTotal) * 20));
+        const bar = element(
+          "span",
+          "bar",
+          "█".repeat(filled) + "░".repeat(20 - filled),
+        );
+        bar.setAttribute("aria-hidden", "true");
+
+        languageGrid.append(
+          element("span", "", language),
+          bar,
+          element("span", "dim", `${percentage}%`),
+        );
+      });
+
+      root.append(languageGrid);
+    } else {
+      root.append(element("p", "dim", text("gh.noLangs", lang)));
+    }
+
+    const topRepos = [...ownRepos]
+      .sort(
+        (a, b) =>
+          b.stargazers_count - a.stargazers_count ||
+          new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime(),
+      )
+      .slice(0, config.max);
+
+    if (topRepos.length > 0) {
+      root.append(element("div", "dim section-label", text("gh.top", lang)));
+
+      const grid = element("div", "grid");
+
+      topRepos.forEach((repo) => {
+        const card = element("a", "card");
+        card.href = repo.html_url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const meta = [
+          repo.language,
+          repo.stargazers_count ? `★ ${repo.stargazers_count}` : "",
+          daysAgo(repo.pushed_at, lang),
+        ].filter(Boolean);
+
+        card.append(
+          element("h3", "", `${repo.name} ↗`),
+          element("p", "", repo.description || "—"),
+          element("div", "meta", meta.join(" · ")),
+        );
+        grid.append(card);
+      });
+
+      root.append(grid);
+    } else {
+      root.append(element("p", "dim", text("gh.noRepos", lang)));
+    }
+
+    const pushes = events
+      .filter(
+        (event) =>
+          event.type === "PushEvent" &&
+          (event.payload?.commits?.length ?? 0) > 0,
+      )
+      .slice(0, 4);
+
+    root.append(element("div", "dim section-label", text("gh.recent", lang)));
+
+    if (pushes.length > 0) {
+      const activity = element("div", "activity");
+
+      pushes.forEach((event) => {
+        const commits = event.payload?.commits ?? [];
+        const message =
+          commits[commits.length - 1]?.message?.split("\n")[0] || "—";
+        const row = element("div", "activity-row");
+
+        row.append(
+          element(
+            "span",
+            "activity-repo",
+            event.repo.name.split("/")[1] ?? event.repo.name,
+          ),
+          element("span", "dim", " · "),
+          element("span", "activity-msg", message),
+        );
+        activity.append(row);
+      });
+
+      root.append(activity);
+    } else {
+      root.append(element("p", "dim", text("gh.noActivity", lang)));
+    }
+  }
+
+  async function load() {
+    if (!root) return;
+
+    state = { status: "loading" };
+    render();
+
+    const base = `https://api.github.com/users/${encodeURIComponent(config.user)}`;
+
+    try {
+      const [userResponse, reposResponse, eventsResponse] = await Promise.all([
+        fetch(base),
+        fetch(`${base}/repos?per_page=100&sort=pushed`),
+        fetch(`${base}/events/public?per_page=30`),
+      ]);
+
+      if (!userResponse.ok || !reposResponse.ok) {
+        throw new Error(
+          `GitHub HTTP ${userResponse.status}/${reposResponse.status}`,
+        );
+      }
+
+      const [user, repos, events] = await Promise.all([
+        userResponse.json(),
+        reposResponse.json(),
+        eventsResponse.ok ? eventsResponse.json() : Promise.resolve([]),
+      ]);
+
+      state = {
+        status: "ok",
+        user,
+        repos: Array.isArray(repos) ? repos : [],
+        events: Array.isArray(events) ? events : [],
+      };
+    } catch {
+      state = { status: "error" };
+    }
+
+    render();
+  }
+
+  function init() {
+    const node = document.querySelector<HTMLElement>("[data-gh-root]");
+    if (!node) return;
+
+    root = node;
+    config = {
+      user: node.dataset.user || GH.user,
+      auto: node.dataset.auto === "true",
+      max: Number(node.dataset.max) || GH.max,
+    };
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest("[data-gh-load]")) return;
+
+      event.preventDefault();
+      void load();
+    });
+
+    document.addEventListener("langchange", () => render());
+    render();
+
+    if (config.auto) void load();
+  }
+
+  init();
+</script>

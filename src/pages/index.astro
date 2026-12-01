@@ -1,6 +1,25 @@
 ---
-import Layout from '../layouts/Layout.astro';
-
+import Layout from "../layouts/Layout.astro";
+import Presentation from "../components/Presentation.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Skills from "../components/Skills.astro";
+import Minecraft from "../components/Minecraft.astro";
+import GitHub from "../components/GitHub.astro";
+import Education from "../components/Education.astro";
+import Contact from "../components/Contact.astro";
 ---
 
-<Layout title="NosiDev | Portafolio."/>
+<Layout
+  title="NosiDev · Tobias Campomenosi"
+  description="Backend Developer · Infrastructure · Networks. Argentina."
+>
+  <Presentation />
+  <About />
+  <Projects />
+  <Skills />
+  <Minecraft />
+  <GitHub />
+  <Education />
+  <Contact />
+</Layout>

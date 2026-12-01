@@ -1,0 +1,21 @@
+---
+import { NETWORKS, T } from "../data/content";
+import Section from "./Section.astro";
+---
+
+<Section cmdKey="cmd.minecraft" id="minecraft">
+  <p data-i18n="minecraft">{T.es.minecraft}</p>
+  <div class="chips">
+    {NETWORKS.map((network, index) => (
+      <span
+        class={index === 0 ? "chip owner" : "chip"}
+        title={index === 0 ? T.es.owner : undefined}
+      >
+        {network}{index === 0 ? " ★" : ""}
+      </span>
+    ))}
+  </div>
+  <p class="dim" style="font-size:12px">
+    ★ <span data-i18n="owner">{T.es.owner}</span>
+  </p>
+</Section>

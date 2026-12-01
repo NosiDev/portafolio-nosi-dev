@@ -1,47 +1,20 @@
-<section id="skills" class="py-32 bg-gray-900 text-white">
-  <div class="max-w-6xl mx-auto px-6 text-center space-y-12 fade-on-scroll">
-    <h2 class="text-3xl font-bold text-emerald-400">
-      Habilidades Técnicas
-    </h2>
+---
+import { COFFEE, STACK } from "../data/content";
+import Section from "./Section.astro";
+---
 
-    <div class="grid md:grid-cols-3 gap-8">
-      
-      <div class="bg-gray-800 rounded-xl p-6 shadow-xl transform transition duration-500 hover:scale-105 hover:shadow-emerald-400 fade-on-scroll">
-        <h3 class="text-xl font-bold text-emerald-300 mb-4">Frontend</h3>
-        <p class="text-gray-300 mb-4">React, Astro, Tailwind, HTML, CSS, JS</p>
-        <div class="flex justify-center gap-2 flex-wrap">
-          <img src="https://skillicons.dev/icons?i=html" width="40" alt="HTML" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=css" width="40" alt="CSS" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=js" width="40" alt="JS" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=react" width="40" alt="React" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=astro" width="40" alt="Astro" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=tailwind" width="40" alt="Tailwind" class="hover:scale-125 transition-transform"/>
+<Section cmdKey="cmd.stack" id="skills">
+  <div class="row">
+    <pre aria-hidden="true">{COFFEE}</pre>
+    <div style="flex:1;min-width:220px">
+      {STACK.map(([group, items]) => (
+        <div style="margin:0 0 10px">
+          <span style="color:var(--g)">{group}/</span>
+          <div class="chips" style="margin-top:4px">
+            {items.map((item: string) => <span class="chip">{item}</span>)}
+          </div>
         </div>
-      </div>
-
-      <div class="bg-gray-800 rounded-xl p-6 shadow-xl transform transition duration-500 hover:scale-105 hover:shadow-blue-400 fade-on-scroll">
-        <h3 class="text-xl font-bold text-blue-300 mb-4">Backend</h3>
-        <p class="text-gray-300 mb-4">Node.js, SupaBase, Java, SQL, MongoDB</p>
-        <div class="flex justify-center gap-2 flex-wrap">
-          <img src="https://skillicons.dev/icons?i=nodejs" width="40" alt="Node.js" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=sqlite" width="40" alt="SQL" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=java" width="40" alt="Java" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=mongodb" width="40" alt="MongoDB" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=supabase" width="40" alt="Supabase" class="hover:scale-125 transition-transform"/>
-        </div>
-      </div>
-
-      <div class="bg-gray-800 rounded-xl p-6 shadow-xl transform transition duration-500 hover:scale-105 hover:shadow-yellow-400 fade-on-scroll">
-        <h3 class="text-xl font-bold text-yellow-300 mb-4">Herramientas</h3>
-        <p class="text-gray-300 mb-4">Git, GitHub, Blender, Figma</p>
-        <div class="flex justify-center gap-2 flex-wrap">
-          <img src="https://skillicons.dev/icons?i=git" width="40" alt="Git" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=github" width="40" alt="GitHub" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=blender" width="40" alt="Blender" class="hover:scale-125 transition-transform"/>
-          <img src="https://skillicons.dev/icons?i=figma" width="40" alt="Figma" class="hover:scale-125 transition-transform"/>
-        </div>
-      </div>
-
+      ))}
     </div>
   </div>
-</section>
+</Section>
